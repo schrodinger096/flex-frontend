@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Flexionsa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">Flexionsa</div>
+        <div class="nav-links">
+            <a href="admin-dashboard.html">Admin Home</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </div>
+
+    <section class="hero" style="min-height: 60vh;">
+        <h1>Admin Control Panel</h1>
+        <p>Manage the platform, monitor advertisements, and perform searches across all campaigns.</p>
+    </section>
+
+    <div class="card-section">
+        <div class="card">
+            <h3>Search Ads</h3>
+            <p>Find specific advertisements filtered by city or region.</p>
+            <button onclick="location.href='admin-search.html'">Open Search</button>
+        </div>
+        
+        <div class="card">
+            <h3>System Stats</h3>
+            <p>View real-time performance and user activity reports.</p>
+            <button onclick="showToast('Feature coming soon!')">View Stats</button>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script src="js/app.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Ads - Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">Flexionsa</div>
+        <div class="nav-links">
+            <a href="admin-dashboard.html">Back to Dashboard</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </div>
+
+    <div class="ads-container">
+        <div class="upload-header" style="text-align: center; margin-bottom: 40px;">
+            <h2>Search Ads By City</h2>
+            <p>Enter a city name to see all active advertisements in that location.</p>
+            
+            <div style="max-width: 500px; margin: 20px auto; display: flex; gap: 10px;">
+                <input type="text" id="city" placeholder="Ex: Bangalore" style="margin-top: 0;">
+                <button onclick="searchAds()" style="width: auto; margin-top: 0; padding: 0 30px;">Search</button>
+            </div>
+        </div>
+
+        <div id="results" class="cards">
+            <!-- Results will be injected here -->
+        </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script src="js/app.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

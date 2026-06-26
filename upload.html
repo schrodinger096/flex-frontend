@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Upload Advertisement</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <div class="logo">Flexionsa</div>
+
+    <div class="nav-links">
+
+        <a href="dashboard.html">Dashboard</a>
+        <a href="myads.html">My Ads</a>
+        <a href="#" onclick="logout()">Logout</a>
+
+    </div>
+
+</div>
+
+<section class="upload-hero">
+
+    <h1>Create Premium Digital Advertisement</h1>
+
+    <p>
+        Upload your business creatives and publish ads across premium digital billboards.
+    </p>
+
+</section>
+
+<div class="upload-wrapper">
+
+    <div class="upload-card">
+
+        <div class="upload-header">
+
+            <h2>Advertisement Details</h2>
+
+            <p>
+                Fill all required information carefully before payment.
+            </p>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Advertisement Name</label>
+
+            <input
+                id="name"
+                type="text"
+                placeholder="Ex: Summer Sale Campaign"
+            >
+
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+
+                <label>Duration</label>
+
+                <input
+                    id="duration"
+                    type="text"
+                    placeholder="Ex: 30 Seconds"
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Days</label>
+
+                <input
+                    id="days"
+                    type="number"
+                    placeholder="Ex: 7"
+                >
+
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Places</label>
+
+            <input
+                id="places"
+                type="text"
+                placeholder="Ex: Bangalore, Mysore, Chennai"
+            >
+
+            <small>
+                Separate multiple cities with commas.
+            </small>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Upload Advertisement Creative</label>
+
+            <div class="file-upload-box">
+
+                <input
+                    type="file"
+                    id="file"
+                    accept="image/*,video/*"
+                    onchange="previewFile()"
+                >
+
+                <p>
+                    Upload image or video creatives.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div id="preview-container"></div>
+
+        <div class="summary-box">
+
+            <h3>Why Choose Flexionsa?</h3>
+
+            <ul>
+                <li>Premium digital billboard placements</li>
+                <li>Fast approval process</li>
+                <li>Secure Razorpay payments</li>
+                <li>Real-time campaign management</li>
+            </ul>
+
+        </div>
+
+        <!-- IMPORTANT -->
+        <button
+            id="uploadBtn"
+            class="upload-btn"
+            onclick="createAd()"
+        >
+            Proceed To Payment
+        </button>
+
+    </div>
+
+</div>
+
+<div id="toast"></div>
+
+<script src="js/app.js"></script>
+
+<script>
+
+function previewFile(){
+
+    const file = document.getElementById("file").files[0];
+
+    const container = document.getElementById("preview-container");
+
+    container.innerHTML = "";
+
+    if(!file){
+        return;
+    }
+
+    const url = URL.createObjectURL(file);
+
+    if(file.type.startsWith("image/")){
+
+        container.innerHTML = `
+
+            <img
+                src="${url}"
+                class="preview-image"
+            >
+        `;
+
+    }else if(file.type.startsWith("video/")){
+
+        container.innerHTML = `
+
+            <video
+                src="${url}"
+                class="preview-video"
+                controls
+            ></video>
+        `;
+    }
+}
+
+</script>
+
+</body>
+</html>

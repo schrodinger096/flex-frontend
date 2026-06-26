@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Signup</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <div id="stickman-container" class="stickman-container"></div>
+
+  <div class="container">
+
+    <h2>Create Account</h2>
+
+    <input id="email" placeholder="Email">
+
+    <div class="password-wrapper">
+        <input id="password" type="password" placeholder="Password" oninput="validatePassword()">
+        <span class="toggle-password" 
+              onmousedown="togglePassword('password', this, true)" 
+              onmouseup="togglePassword('password', this, false)"
+              ontouchstart="togglePassword('password', this, true)"
+              ontouchend="togglePassword('password', this, false)">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        </span>
+    </div>
+
+    <div class="validation-box">
+        <div id="v-length" class="validation-item">○ 8+ Characters</div>
+        <div id="v-cap" class="validation-item">○ One Capital Letter</div>
+        <div id="v-spec" class="validation-item">○ Special Character (@$!%*?&)</div>
+    </div>
+
+    <div class="password-wrapper">
+        <input id="confirm-password" type="password" placeholder="Re-type Password">
+        <span class="toggle-password" 
+              onmousedown="togglePassword('confirm-password', this, true)" 
+              onmouseup="togglePassword('confirm-password', this, false)"
+              ontouchstart="togglePassword('confirm-password', this, true)"
+              ontouchend="togglePassword('confirm-password', this, false)">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        </span>
+    </div>
+
+    <button onclick="signup()">Signup</button>
+
+    <div class="links-group">
+        <a href="login.html" class="btn-outline">Back to Login</a>
+    </div>
+
+</div>
+
+<div id="toast"></div>
+
+<script src="js/app.js"></script>
+
+</body>
+
+</html>
